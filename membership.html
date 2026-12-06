@@ -237,6 +237,64 @@
     .vo-amount { font-size: 2.2rem; }
     .vo-text { font-size: 1.3rem; text-wrap: balance; }
   }
+
+  /* ── Gift Cards ── */
+  .gift-section { background: var(--white); padding: 88px 24px; }
+  .gc-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 32px; max-width: 1040px; margin: 48px auto 0;
+  }
+  .gc-item { display: flex; flex-direction: column; align-items: flex-start; }
+  .gc-card {
+    width: 100%; aspect-ratio: 1.6 / 1;
+    border-radius: 14px; padding: 22px 24px;
+    display: flex; flex-direction: column;
+    position: relative; overflow: hidden;
+    box-shadow: 0 14px 34px rgba(31,35,40,0.14);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+  .gc-item:hover .gc-card { transform: translateY(-4px); box-shadow: 0 20px 44px rgba(31,35,40,0.18); }
+  .gc-card::after {
+    content: ''; position: absolute; right: -40px; bottom: -60px;
+    width: 180px; height: 180px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.18);
+    box-shadow: 0 0 0 22px rgba(255,255,255,0.04), 0 0 0 46px rgba(255,255,255,0.03);
+  }
+  .gc-sage { background: linear-gradient(135deg, #8FA08C 0%, #6E806B 100%); color: #fff; }
+  .gc-dark { background: linear-gradient(135deg, #2B2F28 0%, #1C1C15 100%); color: #F5EFE0; }
+  .gc-gold { background: linear-gradient(135deg, #C9A86A 0%, #A3824A 100%); color: #fff; }
+  .gc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .gc-brand { font-family: var(--font-heading); font-size: 1rem; letter-spacing: 0.01em; opacity: 0.95; }
+  .gc-tag {
+    font-size: 0.6rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+    border: 1px solid currentColor; border-radius: 50px; padding: 3px 9px; opacity: 0.85; white-space: nowrap;
+  }
+  .gc-dark .gc-tag, .gc-dark .gc-price { color: #D4B57A; }
+  .gc-price { font-family: var(--font-heading); font-size: 3rem; line-height: 1; margin-top: auto; }
+  .gc-name { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 8px; opacity: 0.92; }
+  .gc-desc { font-size: 0.9rem; color: var(--text-light); line-height: 1.6; margin: 20px 0 18px; flex: 1; }
+  .gc-btn { width: 100%; justify-content: center; }
+  .gc-btn-gold { background: #B49150 !important; border-color: #B49150 !important; color: #fff !important; }
+  .gc-btn-gold:hover { background: #9A7A3F !important; border-color: #9A7A3F !important; }
+  .gc-dots { display: none; }
+  @media (max-width: 1023px) and (min-width: 769px) {
+    .gc-grid { gap: 20px; }
+    .gc-price { font-size: 2.4rem; }
+    .gc-brand { font-size: 0.85rem; }
+  }
+  @media (max-width: 768px) {
+    .gift-section { padding: 64px 24px; overflow-x: hidden; }
+    .gc-grid {
+      display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+      scroll-padding-left: 24px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      gap: 14px; margin: 32px -24px 0; padding: 4px 24px 16px;
+    }
+    .gc-grid::-webkit-scrollbar { display: none; }
+    .gc-item { flex: 0 0 calc(100vw - 72px); scroll-snap-align: start; }
+    .gc-dots { display: flex; justify-content: center; gap: 8px; margin-top: 6px; }
+    .gc-dots span { width: 8px; height: 8px; border-radius: 4px; background: var(--border); transition: background 0.3s, width 0.3s; }
+    .gc-dots span.active { background: var(--primary-dark); width: 20px; }
+  }
 </style>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <meta property="og:url" content="https://brooklynmeditation.nyc/membership.html" />
@@ -277,6 +335,7 @@
         <div class="dropdown-menu">
           <a href="membership.html">Plans & Pricing</a>
           <a href="schedule.html">Class Schedule</a>
+          <a href="membership.html#gift-cards">Gift Cards</a>
           <a href="membership.html#faq">FAQ</a>
         </div>
       </li>
@@ -316,6 +375,7 @@
       <div class="mobile-sub">
         <a href="membership.html">Plans & Pricing</a>
         <a href="schedule.html">Class Schedule</a>
+        <a href="membership.html#gift-cards">Gift Cards</a>
       </div>
     </li>
     <li>
@@ -487,6 +547,64 @@
 </section>
 
 
+<!-- ── Gift Cards ── -->
+<section id="gift-cards" class="gift-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Gift Cards</span>
+      <h2>Give the gift of calm</h2>
+      <p>Share a moment of stillness with someone you love — for the holidays, a birthday, or just because.</p>
+    </div>
+    <div class="gc-grid" id="gcGrid">
+      <div class="gc-item">
+        <div class="gc-card gc-sage">
+          <div class="gc-top"><span class="gc-brand">Brooklyn Meditation</span><span class="gc-tag">Gift Card</span></div>
+          <div class="gc-price">$35</div>
+          <div class="gc-name">Private Intro Session</div>
+        </div>
+        <p class="gc-desc">A one-on-one guided introduction to meditation. A gentle first step for anyone curious.</p>
+        <a href="https://app.wellnessliving.com/rs/catalog-view.html?k_business=760342&amp;id_sale=7&amp;k_id=174937" target="_blank" class="btn btn-secondary gc-btn">Buy as a Gift</a>
+      </div>
+      <div class="gc-item">
+        <div class="gc-card gc-dark">
+          <div class="gc-top"><span class="gc-brand">Brooklyn Meditation</span><span class="gc-tag">Gift Card</span></div>
+          <div class="gc-price">$200</div>
+          <div class="gc-name">1 Month Unlimited</div>
+        </div>
+        <p class="gc-desc">A full month of unlimited classes, in-person and online.</p>
+        <a href="https://app.wellnessliving.com/rs/catalog-view.html?k_business=760342&amp;id_sale=7&amp;k_id=174974" target="_blank" class="btn btn-secondary gc-btn">Buy as a Gift</a>
+      </div>
+      <div class="gc-item gc-seasonal" data-expires="2027-01-11">
+        <div class="gc-card gc-gold">
+          <div class="gc-top"><span class="gc-brand">Brooklyn Meditation</span><span class="gc-tag">Until Jan 10</span></div>
+          <div class="gc-price">$250</div>
+          <div class="gc-name">2 Month Holiday Special</div>
+        </div>
+        <p class="gc-desc">Two months of unlimited practice — our best-value gift this season.</p>
+        <a href="https://app.wellnessliving.com/rs/catalog-view.html?k_business=760342&amp;id_sale=7&amp;k_id=174975" target="_blank" class="btn btn-primary gc-btn-gold gc-btn">Buy as a Gift</a>
+      </div>
+    </div>
+    <div class="gc-dots" id="gcDots"></div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var now = new Date();
+  document.querySelectorAll('.gc-item[data-expires]').forEach(function(el){
+    if (now >= new Date(el.getAttribute('data-expires') + 'T00:00:00')) el.remove();
+  });
+  var grid = document.getElementById('gcGrid'), dots = document.getElementById('gcDots');
+  if (!grid || !dots) return;
+  var items = grid.children;
+  for (var i = 0; i < items.length; i++) { var s = document.createElement('span'); if (!i) s.className = 'active'; dots.appendChild(s); }
+  grid.addEventListener('scroll', function(){
+    var idx = Math.round(grid.scrollLeft / (items[0].offsetWidth + 14));
+    [].forEach.call(dots.children, function(d, j){ d.classList.toggle('active', j === idx); });
+  }, { passive: true });
+})();
+</script>
+
 <!-- ── FAQ ── -->
 <section id="faq" style="background: var(--bg); padding: 80px 24px;">
   <div class="container" style="max-width:720px;">
@@ -567,6 +685,7 @@
           <li><a href="membership.html">Plans & Pricing</a></li>
           <li><a href="schedule.html">Class Schedule</a></li>
           <li><a href="membership.html#faq">FAQ</a></li>
+          <li><a href="membership.html#gift-cards">Gift Cards</a></li>
         </ul>
       </div>
       <div class="footer-col">
