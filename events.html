@@ -573,6 +573,49 @@
       .corporate-section .m-dots span { background: rgba(255,255,255,0.25); }
       .corporate-section .m-dots span.active { background: var(--primary); }
     }
+
+    /* ── World Meditation Day card ── */
+    .upcoming-card.wmd-card { background: #0F2244; }
+    .upcoming-card.wmd-card::before {
+      background: url('world-meditation-day-globe.jpg') 38% center / cover no-repeat;
+      width: 70%;
+    }
+    .upcoming-card.wmd-card::after {
+      background:
+        linear-gradient(90deg, #0F2244 34%, rgba(15,34,68,0.86) 54%, rgba(15,34,68,0.4) 80%, rgba(15,34,68,0.1) 100%),
+        linear-gradient(0deg, rgba(15,34,68,0.8) 0%, rgba(15,34,68,0) 42%);
+    }
+    .wmd-card h3 em { color: #D4B57A; }
+    .uc-poster-link {
+      background: none; border: none; padding: 0; cursor: pointer;
+      font-family: var(--font-heading); font-style: italic; font-size: 1rem;
+      color: rgba(245,239,224,0.75);
+      border-bottom: 1px solid rgba(212,181,122,0.5);
+      transition: color 0.2s;
+    }
+    .uc-poster-link:hover { color: #F5EFE0; }
+    #wmd-lightbox {
+      position: fixed; inset: 0; z-index: 10000;
+      background: rgba(10,14,24,0.82); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; padding: 24px;
+      opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s;
+      cursor: zoom-out;
+    }
+    #wmd-lightbox.open { opacity: 1; visibility: visible; }
+    #wmd-lightbox img { max-width: min(560px, 100%); max-height: 90vh; border-radius: 10px; box-shadow: 0 24px 60px rgba(0,0,0,0.4); }
+    .wmd-close { position: absolute; top: 18px; right: 22px; background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
+    @media (min-width: 1024px) {
+      .upcoming-grid[data-count="3"] { grid-template-columns: repeat(3, 1fr); gap: 22px; }
+      .upcoming-grid[data-count="3"] .uc-top,
+      .upcoming-grid[data-count="3"] .uc-schedule,
+      .upcoming-grid[data-count="3"] .uc-footer { padding-left: 28px; padding-right: 28px; }
+      .upcoming-grid[data-count="3"] .uc-deco-line { margin: 0 28px; }
+    }
+    @media (min-width: 769px) and (max-width: 1023px) {
+      .upcoming-grid > .upcoming-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1; justify-self: center; width: 100%; max-width: 560px;
+      }
+    }
 </style>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <meta property="og:url" content="https://brooklynmeditation.nyc/events.html" />
@@ -686,7 +729,7 @@
     <div class="upcoming-grid" id="upcomingGrid">
 
       <!-- Card 1: End of Year Sound Bath -->
-      <div class="upcoming-card dark-card">
+      <div class="upcoming-card dark-card" data-expires="2026-12-21">
         <div class="uc-top">
           <div class="uc-label">End of Year Gathering</div>
           <div class="uc-date">Sunday, December 20, 2026</div>
@@ -713,6 +756,37 @@
         <div class="uc-footer">
           <span class="uc-note">Open to family &amp; friends</span>
           <a href="https://www.wellnessliving.com/rs/book-process.html?id_book_process=2&id_book_process_back=6&id_class_tab=2&id_place=2&dt_date=2026-12-20+19%3A00%3A00&k_class_period=19116339&k_business=760342&id_mode=2" target="_blank" class="btn-gold">Reserve Your Spot</a>
+        </div>
+      </div>
+
+      <!-- Card: World Meditation Day (online) -->
+      <div class="upcoming-card dark-card wmd-card" data-expires="2026-12-22">
+        <div class="uc-top">
+          <div class="uc-label">Live Online · Free</div>
+          <div class="uc-date">Monday, December 21, 2026</div>
+          <h3>World Meditation Day<br><em>Peace Begins Within</em></h3>
+        </div>
+        <div class="uc-deco-line"></div>
+        <div class="uc-schedule">
+          <div class="uc-row">
+            <span class="uc-time">8:00 PM ET</span>
+            <span class="uc-dot"></span>
+            <span class="uc-item">Live guided meditation</span>
+          </div>
+          <div class="uc-row">
+            <span class="uc-time">5:00 PM PT</span>
+            <span class="uc-dot"></span>
+            <span class="uc-item">Join from anywhere</span>
+          </div>
+          <div class="uc-row">
+            <span class="uc-time">1 hour</span>
+            <span class="uc-dot"></span>
+            <span class="uc-item">With OME Meditation</span>
+          </div>
+        </div>
+        <div class="uc-footer">
+          <button type="button" class="uc-poster-link" onclick="wmdPoster(true)">View poster</button>
+          <a href="https://omemeditation.org/special-event/world-meditation-day-2026/#book-special-event" target="_blank" class="btn-gold">Register Free</a>
         </div>
       </div>
 
@@ -748,6 +822,31 @@
     </div>
   </div>
 </section>
+
+<div id="wmd-lightbox" onclick="wmdPoster(false)" role="dialog" aria-label="World Meditation Day poster">
+  <button type="button" class="wmd-close" aria-label="Close">&#x2715;</button>
+  <img src="world-meditation-day-poster.jpg" alt="World Meditation Day 2026 poster — Monday, December 21, 8 PM ET, live online" />
+</div>
+
+<script>
+function wmdPoster(open){
+  var lb = document.getElementById('wmd-lightbox');
+  lb.classList.toggle('open', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+(function(){
+  var now = new Date();
+  var grid = document.getElementById('upcomingGrid');
+  if (!grid) return;
+  grid.querySelectorAll('[data-expires]').forEach(function(el){
+    if (now >= new Date(el.getAttribute('data-expires') + 'T00:00:00')) el.remove();
+  });
+  var n = grid.children.length;
+  grid.setAttribute('data-count', n);
+  var dots = document.getElementById('upcomingDots');
+  if (dots) { dots.innerHTML = ''; for (var i = 0; i < n; i++) { var s = document.createElement('span'); if (!i) s.className = 'active'; dots.appendChild(s); } }
+})();
+</script>
 
 
 <!-- ── Free Open Sessions ── -->
