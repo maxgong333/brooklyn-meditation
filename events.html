@@ -642,9 +642,20 @@
       .nye-card .uc-time { width: 96px !important; min-width: 96px; font-size: 0.95rem; }
       .nye-card .uc-item { font-size: 0.85rem; }
     }
-    @media (min-width: 769px) {
-      .upcoming-grid[data-count="4"] { align-items: start; }
+
+    /* ── Holiday card: fill height evenly ── */
+    .sage-card-body { justify-content: flex-start; }
+    .sage-extra {
+      margin-top: auto; margin-bottom: 20px; padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 10px;
     }
+    .se-row { display: flex; align-items: baseline; gap: 12px; font-size: 0.88rem; }
+    .se-k { min-width: 84px; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8A6D38; }
+    .se-v { color: var(--text); }
+    .se-gift { margin-top: 4px; font-family: var(--font-heading); font-style: italic; font-size: 1rem; color: var(--primary-dark); text-decoration: none; border-bottom: 1px solid rgba(124,143,122,0.4); align-self: flex-start; }
+    .se-gift:hover { color: var(--dark); }
+    @media (max-width: 768px) { .sage-extra { margin-top: 18px; } }
 </style>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <meta property="og:url" content="https://brooklynmeditation.nyc/events.html" />
@@ -861,6 +872,11 @@
               <li>Personal progress check-ins</li>
               <li>Community events</li>
             </ul>
+          </div>
+          <div class="sage-extra">
+            <div class="se-row"><span class="se-k">Save $100</span><span class="se-v">vs. 2 &times; $175 monthly</span></div>
+            <div class="se-row"><span class="se-k">Ends</span><span class="se-v">January 10, 2027</span></div>
+            <a href="membership.html#gift-cards" class="se-gift">Give it as a gift card &rarr;</a>
           </div>
           <a href="membership.html#holiday" class="btn btn-primary" style="text-align:center; justify-content:center;">Claim This Offer</a>
         </div>
