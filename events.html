@@ -637,7 +637,14 @@
     .nye-card h3 em { color: #D4B57A; }
     .nye-lede { font-size: 0.9rem; line-height: 1.6; color: rgba(245,239,224,0.72); margin: -10px 0 4px; }
     .nye-card .uc-time { white-space: nowrap; width: 108px !important; min-width: 108px; }
-    @media (max-width: 768px) { .nye-photo { height: 180px; } }
+    @media (max-width: 768px) {
+      .nye-photo { height: 180px; }
+      .nye-card .uc-time { width: 96px !important; min-width: 96px; font-size: 0.95rem; }
+      .nye-card .uc-item { font-size: 0.85rem; }
+    }
+    @media (min-width: 769px) {
+      .upcoming-grid[data-count="4"] { align-items: start; }
+    }
 </style>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <meta property="og:url" content="https://brooklynmeditation.nyc/events.html" />
