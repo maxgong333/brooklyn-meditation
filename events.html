@@ -621,6 +621,23 @@
         grid-column: 1 / -1; justify-self: center; width: 100%; max-width: 560px;
       }
     }
+
+    /* ── New Year's Eve retreat card ── */
+    .upcoming-card.nye-card::before, .upcoming-card.nye-card::after { display: none; }
+    .nye-photo {
+      height: 220px; margin-bottom: -40px;
+      background: url('nye-retreat-photo.jpg') center 30% / cover no-repeat;
+      position: relative;
+    }
+    .nye-photo::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(28,28,21,0) 35%, rgba(28,28,21,0.75) 78%, #1C1C15 100%);
+    }
+    .nye-card .uc-top { position: relative; }
+    .nye-card h3 em { color: #D4B57A; }
+    .nye-lede { font-size: 0.9rem; line-height: 1.6; color: rgba(245,239,224,0.72); margin: -10px 0 4px; }
+    .nye-card .uc-time { white-space: nowrap; width: 108px !important; min-width: 108px; }
+    @media (max-width: 768px) { .nye-photo { height: 180px; } }
 </style>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <meta property="og:url" content="https://brooklynmeditation.nyc/events.html" />
@@ -792,6 +809,28 @@
         <div class="uc-footer">
           <button type="button" class="uc-poster-link" onclick="wmdPoster(true)">View poster</button>
           <a href="https://omemeditation.org/special-event/world-meditation-day-2026/#book-special-event" target="_blank" class="btn-gold">Register Free</a>
+        </div>
+      </div>
+
+      <!-- Card: New Year's Eve Day Retreat -->
+      <div class="upcoming-card dark-card nye-card" data-expires="2027-01-01">
+        <div class="nye-photo" role="img" aria-label="Brooklyn Meditation members at a retreat"></div>
+        <div class="uc-top">
+          <div class="uc-label">Members Only · In-Studio &amp; Online</div>
+          <div class="uc-date">Thursday, December 31, 2026</div>
+          <h3>New Year&rsquo;s Eve<br><em>Day Retreat</em></h3>
+          <p class="nye-lede">Journaling &amp; meditation to reflect on 2026, release the past, and set intentions for 2027.</p>
+        </div>
+        <div class="uc-deco-line"></div>
+        <div class="uc-schedule">
+          <div class="uc-row"><span class="uc-time">10:00 – 11:30</span><span class="uc-dot"></span><span class="uc-item">Journaling &amp; Meditation</span></div>
+          <div class="uc-row"><span class="uc-time">11:30 – 12:30</span><span class="uc-dot"></span><span class="uc-item">Potluck Lunch</span></div>
+          <div class="uc-row"><span class="uc-time">12:30 – 2:00</span><span class="uc-dot"></span><span class="uc-item">Journaling &amp; Meditation</span></div>
+          <div class="uc-row"><span class="uc-time">2:00 – 3:30</span><span class="uc-dot"></span><span class="uc-item">Journaling &amp; Meditation</span></div>
+        </div>
+        <div class="uc-footer">
+          <span class="uc-note">Not a member yet?</span>
+          <a href="membership.html" class="btn-gold">Become a Member</a>
         </div>
       </div>
 
